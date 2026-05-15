@@ -1,6 +1,16 @@
 # DataExtract-15
 
-DataExtract-15 is an official BenchLocal Bench Pack for deterministic LLM data extraction. The repo keeps one benchmark core and exposes it through a BenchLocal adapter and a CLI runner.
+DataExtract-15 is an official [BenchLocal](https://github.com/stevibe/BenchLocal) Bench Pack for deterministic LLM data extraction. It measures whether a model can pull the right fields from practical text inputs and return clean, scorable extracted data.
+
+A Bench Pack is an installable benchmark package that runs inside the [BenchLocal desktop app](https://github.com/stevibe/BenchLocal). BenchLocal provides the shared app experience for provider setup, model selection, sampling controls, run histories, and side-by-side comparison across benchmark packs.
+
+This repository contains the benchmark source: extraction scenarios, scoring logic, methodology, a BenchLocal adapter, and a CLI runner for local development.
+
+## Run With BenchLocal
+
+1. Download BenchLocal from the [latest BenchLocal release](https://github.com/stevibe/BenchLocal/releases/latest).
+2. Open BenchLocal and install DataExtract-15 from the official Bench Pack registry.
+3. Add one or more models, select DataExtract-15, and start a run.
 
 ## Bench Pack Structure
 
