@@ -344,11 +344,22 @@ function evaluateCompliance(expected: unknown, actual: unknown): ComplianceCheck
   };
 }
 
+function stripCodeFence(s: string): string {
+  // Tolerate ```json ... ``` (or bare ``` ... ```) wrappers some models emit
+  // despite the "no markdown fences" instruction. Strip an opening fence line
+  // and a trailing fence; leave non-fenced output untouched.
+  let t = s.trim();
+  if (t.startsWith("```")) {
+    t = t.replace(/^```[^\n]*\n?/, "").replace(/\n?```\s*$/, "");
+  }
+  return t.trim();
+}
+
 function evaluateScenarioOutput(scenarioId: string, expected: unknown, finalAnswer: string): ScenarioEvaluation {
   let parsed: unknown;
 
   try {
-    parsed = JSON.parse(finalAnswer);
+    parsed = JSON.parse(stripCodeFence(finalAnswer));
   } catch (error) {
     const message = error instanceof Error ? error.message : "Invalid JSON.";
     return {
